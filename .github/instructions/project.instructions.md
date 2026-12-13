@@ -26,8 +26,9 @@ learning that holds for every study repo goes into those hub templates, not into
 - **Reexported packages**: `Symbolics`, `Nemo`, `Plots`, `LaTeXStrings`, `Dates`, `AMRVW`,
   `Polynomials`, `GeometryBasics`
 - The module also reexports the `@variables` macro (`eval(:(export @variables))`).
-- **Headless plotting**: tests set `GKSwstype` before loading; the module does no GR
-  configuration at load time. Plotting functions call `gr()` themselves (e.g. `plot_parabola`).
+- **Headless plotting**: the module's `__init__` selects GR at load time, in headless mode when
+  `CI` is set, `GKSwstype` is `100`, or the process is not interactive. Plotting functions
+  return their plot; they never choose a backend, display or save.
 
 ## Subject-Specific Conventions
 
@@ -35,7 +36,7 @@ learning that holds for every study repo goes into those hub templates, not into
 
 - **Roots**: `nth_root`; quadratic (parabola) roots by three methods — the quadratic formula,
   `Polynomials.jl`, and `AMRVW.jl` — each as a `calculate_parabola_roots_*` /
-  `plot_parabola_roots_*` pair
+  `plot_parabola_roots_*` pair; the plotting one returns `(; roots, plot)`
 - **Conics**: `plot_hyperbola`, `plot_hyperbola_axes_varx`, `plot_hyperbola_axes_direct`
 - **Exponentials and finance**: `expa2x`, `accrued`, `accrued_apr`
 - **Geometry**: `triangle_area_perim`
@@ -64,5 +65,5 @@ using Math_Foundations
 ```
 
 Notebook-only packages, loaded in the cells that use them rather than in the setup cell:
-`Makie`, `GLMakie`, `WGLMakie`, `Bonito` and `Meshes` (3D and interactive geometry), and
-`ImageShow`. They are in `notebooks/Project.toml` and are not reexported by the module.
+`Makie`, `GLMakie`, `WGLMakie`, `Bonito` and `Meshes` (3D and interactive geometry). They are in
+`notebooks/Project.toml` and are not reexported by the module.

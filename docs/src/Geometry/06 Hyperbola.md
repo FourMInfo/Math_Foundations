@@ -34,7 +34,7 @@ The below equation represents the general equation of a hyperbola. Here the x-ax
 
 $$\frac{x^{2}}{a^{2}}-\frac{y^{2}}{b^{2}}=1$$
 
-![Hyperbola diagram](https://cdn.mathpix.com/cropped/2025_05_14_1656b57f57be8f82f871g-04.jpg?height=1348&width=1768&top_left_y=260&top_left_x=138)
+![Hyperbola diagram](assets/hyperbola-diagram.jpg)
 
 Let us understand the standard form of the hyperbola equation and its derivation in detail in the following sections.
 
@@ -49,7 +49,7 @@ $$\frac{y^{2}}{a^{2}}-\frac{x^{2}}{b^{2}}=1$$
 
 and it has the transverse axis as the y-axis and its conjugate axis is the x-axis. The below image shows the two standard forms of equations of the hyperbola.
 
-![Standard forms of hyperbola equations](https://cdn.mathpix.com/cropped/2025_05_14_1656b57f57be8f82f871g-05.jpg?height=944&width=1756&top_left_y=1127&top_left_x=128)
+![Standard forms of hyperbola equations](assets/hyperbola-standard-forms.jpg)
 
 ## Derivation of Hyperbola Equation
 
@@ -132,8 +132,8 @@ All hyperbolas share common features, consisting of two curves, each with a vert
 
 We can observe the different parts of a hyperbola in the hyperbola graphs for standard equations given below.
 
-![Hyperbola graph - horizontal transverse axis](https://cdn.mathpix.com/cropped/2025_05_14_1656b57f57be8f82f871g-10.jpg?height=927&width=893&top_left_y=1537&top_left_x=140)
-![Hyperbola graph - vertical transverse axis](https://cdn.mathpix.com/cropped/2025_05_14_1656b57f57be8f82f871g-10.jpg?height=922&width=790&top_left_y=1537&top_left_x=1092)
+![Hyperbola graph - horizontal transverse axis](assets/hyperbola-horizontal-transverse.jpg)
+![Hyperbola graph - vertical transverse axis](assets/hyperbola-vertical-transverse.jpg)
 
 Here:
 
@@ -147,7 +147,7 @@ Here:
 - Coordinates of vertices: $(h \pm a, k)$ and $(h, k \pm a)$
 - Co-vertices correspond to $b$, the "minor semi-axis length", and coordinates of co-vertices: $(h, k \pm b)$ and $(h \pm b, k)$.
 - Foci have coordinates $(h \pm c, k)$ and $(h, k \pm c)$. The value of $c$ is given as: $c^{2}=a^{2}+b^{2}$.
-- Slopes of asymptotes: $y = \pm \frac{b}{a}x$.
+- Asymptotes: $y = k \pm \frac{b}{a}(x - h)$ if the foci lie on the x-axis, and $y = k \pm \frac{a}{b}(x - h)$ if they lie on the y-axis.
 
 ## Properties of a Hyperbola
 
@@ -155,7 +155,7 @@ The following important properties related to different concepts help in underst
 
 **Asymptotes:** The pair of straight lines drawn parallel to the hyperbola and assumed to touch the hyperbola at infinity. The equations of the asymptotes of the hyperbola are $y = \frac{bx}{a}$, and $y = -\frac{bx}{a}$ respectively.
 
-![Hyperbola with asymptotes](https://cdn.mathpix.com/cropped/2025_05_14_1656b57f57be8f82f871g-12.jpg?height=1376&width=1545&top_left_y=238&top_left_x=255)
+![Hyperbola with asymptotes](assets/hyperbola-asymptotes.jpg)
 
 **Rectangular Hyperbola:** The hyperbola having the transverse axis and the conjugate axis of the same length is called the rectangular hyperbola. Here, we have $2a = 2b$, or $a = b$. Hence the equation of the rectangular hyperbola is equal to $x^{2} - y^{2} = a^{2}$
 

@@ -5,11 +5,6 @@ ENV["GKSwstype"] = "100"  # Set GKS to use headless mode
 
 using Math_Foundations
 
-# Ensure plots directory exists for plotting tests
-if !isdir("plots")
-    mkdir("plots")
-end
-
 @testset "basic_maths.jl Tests" begin
     
     @testset "nth_root function" begin
@@ -170,149 +165,65 @@ end
         end
     end
     
-    # INTEGRATION TESTS - These test computation + plotting together with safe fallbacks
-    @testset "Integrated Plotting Functions (Computation + Visualization)" begin
-        @testset "plot_parabola_roots_quadratic integration" begin
-            # Test that function runs and returns correct computational results
-            # even if plotting fails in CI environments
-            try
-                roots = plot_parabola_roots_quadratic(1.0, 0.0, -4.0)
-                # Mathematical correctness is still tested even if plotting fails
-                @test length(roots) == 2
-                @test sort(real.(roots)) ≈ [-2.0, 2.0] atol=1e-10
-            catch e
-                # Only catch plotting-related errors, not computational errors
-                if contains(string(e), "display") || contains(string(e), "GKS") || isa(e, ArgumentError)
-                    @test hasmethod(plot_parabola_roots_quadratic, (Float64, Float64, Float64))
-                else
-                    # Re-throw computational errors - these should fail the test
-                    rethrow(e)
+    # No try/catch around the plotting calls: the headless setup above makes them work
+    # everywhere, so an error is a defect and has to fail the suite.
+    @testset "Plotting functions" begin
+        # Points of every curve in a plot, without the NaNs Plots uses as separators
+        curve_points(plt) = [(x, y) for s in plt.series_list for (x, y) in zip(s[:x], s[:y])
+                             if isfinite(x) && isfinite(y)]
+
+        @testset "$f" for f in (plot_parabola_roots_quadratic, plot_parabola_roots_polynomial,
+                                plot_parabola_roots_amrvw)
+            # x^2 - 2x - 1: real roots 1 ± √2, in ascending order
+            res = f(1.0, -2.0, -1.0)
+            @test res.roots ≈ [1 - sqrt(2), 1 + sqrt(2)] atol=1e-10
+            @test res.plot isa Plots.Plot
+            # First series is the parabola, second marks the roots on the x-axis
+            @test length(res.plot.series_list) == 2
+            parabola, marks = res.plot.series_list
+            @test all(isapprox(y, x^2 - 2x - 1; atol=1e-8)
+                      for (x, y) in zip(parabola[:x], parabola[:y]))
+            @test marks[:x] ≈ res.roots
+            @test all(iszero, marks[:y])
+
+            # x^2 + 1: no real roots, so nothing to mark
+            res = f(1.0, 0.0, 1.0)
+            @test isempty(res.roots)
+            @test length(res.plot.series_list) == 1
+        end
+
+        @testset "plot_hyperbola" begin
+            for (args, (a, h, k)) in (() => (1.0, 0.0, 0.0), (2.0, 1.0, -3.0) => (2.0, 1.0, -3.0))
+                plt = plot_hyperbola(args...)
+                @test plt isa Plots.Plot
+                @test length(plt.series_list) == 2
+                @test all(isapprox((x - h) * (y - k), a; atol=1e-8) for (x, y) in curve_points(plt))
+            end
+        end
+
+        # (12.0, 5.0): vertices outside the default ±10 window
+        @testset "$f($a, $b)" for f in (plot_hyperbola_axes_varx, plot_hyperbola_axes_direct),
+                                  (a, b) in ((1.0, 1.0), (2.0, 3.0), (12.0, 5.0))
+            plt = f(a, b)
+            @test plt isa Plots.Plot
+            points = curve_points(plt)
+            # The curve drawn is the one the title names, x²/a² - y²/b² = 1 ...
+            @test all(isapprox(x^2 / a^2 - y^2 / b^2, 1; atol=1e-8) for (x, y) in points)
+            # ... both branches reach their vertex, and the vertices are in view
+            @test any(p -> isapprox(p[1], a) && abs(p[2]) < 1e-8, points)
+            @test any(p -> isapprox(p[1], -a) && abs(p[2]) < 1e-8, points)
+            @test Plots.xlims(plt)[2] > a
+        end
+
+        @testset "plotting writes no files" begin
+            mktempdir() do dir
+                cd(dir) do
+                    plot_parabola_roots_quadratic(1.0, -2.0, -1.0)
+                    plot_hyperbola()
+                    plot_hyperbola_axes_varx(1.0, 1.0)
+                    plot_hyperbola_axes_direct(1.0, 1.0)
                 end
-            end
-        end
-        
-        @testset "plot_parabola_roots_polynomial integration" begin
-            try
-                roots = plot_parabola_roots_polynomial(1.0, 0.0, -4.0)
-                @test isa(roots, Vector)
-                @test length(roots) == 2
-                @test sort(real.(roots)) ≈ [-2.0, 2.0] atol=1e-10
-            catch e
-                if contains(string(e), "display") || contains(string(e), "GKS") || isa(e, ArgumentError)
-                    @test hasmethod(plot_parabola_roots_polynomial, (Float64, Float64, Float64))
-                else
-                    rethrow(e)
-                end
-            end
-        end
-        
-        @testset "plot_parabola_roots_amrvw integration" begin
-            try
-                roots = plot_parabola_roots_amrvw(1.0, 0.0, -4.0)
-                @test isa(roots, Vector)
-                @test all(r -> isa(r, Number), roots)
-            catch e
-                if contains(string(e), "display") || contains(string(e), "GKS") || isa(e, ArgumentError)
-                    @test hasmethod(plot_parabola_roots_amrvw, (Float64, Float64, Float64))
-                else
-                    rethrow(e)
-                end
-            end
-        end
-    end
-    
-    # LEGACY COMPATIBILITY TESTS - Maintain backward compatibility
-    @testset "Plotting functions (return value tests)" begin
-        # Note: These functions create plots and save files, so we mainly test
-        # that they don't error and return reasonable values
-        
-        @testset "plot_parabola_roots_quadratic" begin
-            # Test that function runs without error and returns real roots
-            # for a simple parabola x^2 - 4 (roots at ±2)
-            try
-                roots = plot_parabola_roots_quadratic(1.0, 0.0, -4.0)
-                @test length(roots) <= 2  # Should return at most 2 real roots
-                if length(roots) == 2
-                    @test 2.0 in roots || -2.0 in roots  # Should contain the expected roots
-                end
-            catch e
-                # In headless CI, just test that function exists and is callable
-                @test hasmethod(plot_parabola_roots_quadratic, (Float64, Float64, Float64))
-            end
-            
-            # Test parabola with no real roots x^2 + 1
-            try
-                roots = plot_parabola_roots_quadratic(1.0, 0.0, 1.0)
-                @test length(roots) == 0  # No real roots
-            catch e
-                # Skip if plotting fails in CI
-                @test true
-            end
-        end
-        
-        @testset "plot_parabola_roots_polynomial" begin
-            # Test that function runs without error
-            try
-                roots = plot_parabola_roots_polynomial(1.0, 0.0, -4.0)
-                @test isa(roots, Vector)  # Should return a vector
-            catch e
-                @test hasmethod(plot_parabola_roots_polynomial, (Float64, Float64, Float64))
-            end
-        end
-        
-        @testset "plot_parabola_roots_amrvw" begin
-            # Test that function runs without error
-            try
-                roots = plot_parabola_roots_amrvw(1.0, 0.0, -4.0)
-                @test isa(roots, Vector)  # Should return a vector
-            catch e
-                @test hasmethod(plot_parabola_roots_amrvw, (Float64, Float64, Float64))
-            end
-        end
-    end
-    
-    # Note: Hyperbola plotting functions primarily create visualizations
-    # so we'll test that they run without critical errors
-    @testset "Hyperbola plotting functions (integration tests)" begin
-        @testset "plot_hyperbola integration" begin
-            try
-                # Test the plotting function returns a plot object
-                result = plot_hyperbola(1.0, 0.0, 0.0)
-                @test typeof(result) <: Plots.Plot
-                
-                # Test default parameters
-                result_default = plot_hyperbola()
-                @test typeof(result_default) <: Plots.Plot
-            catch e
-                # Graceful fallback for CI - test function exists
-                @test hasmethod(plot_hyperbola, ())
-                @test hasmethod(plot_hyperbola, (Float64, Float64, Float64))
-            end
-        end
-        
-        @testset "plot_hyperbola_axes_varx integration" begin
-            try
-                result = plot_hyperbola_axes_varx(1.0, 1.0)
-                @test typeof(result) <: Plots.Plot
-                
-                result2 = plot_hyperbola_axes_varx(2.0, 3.0)
-                @test typeof(result2) <: Plots.Plot
-            catch e
-                # Graceful fallback for CI - test function exists
-                @test hasmethod(plot_hyperbola_axes_varx, (Float64, Float64))
-            end
-        end
-        
-        @testset "plot_hyperbola_axes_direct integration" begin
-            try
-                result = plot_hyperbola_axes_direct(1.0, 1.0)
-                @test typeof(result) <: Plots.Plot
-                
-                result2 = plot_hyperbola_axes_direct(2.0, 3.0)
-                @test typeof(result2) <: Plots.Plot
-            catch e
-                # Graceful fallback for CI - test function exists
-                @test hasmethod(plot_hyperbola_axes_direct, (Float64, Float64))
+                @test isempty(readdir(dir))
             end
         end
     end
