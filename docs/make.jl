@@ -12,8 +12,9 @@ using Math_Foundations
 makedocs(;
     modules=[Math_Foundations],  # Specify your module here
     sitename = "Math Foundations",
-    # This argument is only so that the sequence of pages in the sidebar is configured
-    # By default all markdown files in `docs/src` are expanded and included.
+    # Build only the pages listed below. Without this, Documenter also builds and publishes every
+    # other markdown file in `docs/src`, leaving it out of the sidebar only.
+    pagesonly = true,
     pages = [
         "index.md",
         "Algebra" => [
@@ -28,9 +29,6 @@ makedocs(;
             "Geometry/03 Polygons.md",
             "Geometry/04 Circles.md",
             "Geometry/05 Ellipses.md",
-        #   "Geometry/06 Hyperbola.md" TODO: Uncomment when ready to show,
-        #   "Geometry/07 Parabola.md" TODO: Uncomment when ready to show
-
         ],
         "Trigonometry" => [
             "Trigonometry/01 Angles & Measurements.md",
