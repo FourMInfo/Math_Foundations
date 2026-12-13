@@ -76,31 +76,31 @@ Polygons are typically classified into two main categories: convex and concave.
     Line XY stays inside
   </text>
 
-  <!-- Concave Polygon (Arrow-like shape) -->
-  <polygon points="420,80 460,60 500,80 480,100 520,120 480,140 460,160 420,140 440,120 400,100" 
+  <!-- Concave Polygon (arrowhead) -->
+  <polygon points="400,50 530,100 400,150 440,100" 
            fill="#ffa07a" 
            stroke="#8b4513" 
            stroke-width="3" 
            opacity="0.8"/>
 
   <!-- Test line that goes outside concave polygon -->
-  <line x1="430" y1="105" x2="430" y2="140" 
+  <line x1="412" y1="60" x2="412" y2="140" 
         stroke="#dc143c" 
         stroke-width="3" 
         stroke-dasharray="5,5"/>
   
   <!-- Points on the test line -->
-  <circle cx="430" cy="105" r="3" fill="#dc143c"/>
-  <circle cx="430" cy="140" r="3" fill="#dc143c"/>
-  <text x="435" y="107" fill="#dc143c" font-family="Arial" font-size="12">X</text>
-  <text x="435" y="143" fill="#dc143c" font-family="Arial" font-size="12">Y</text>
+  <circle cx="412" cy="60" r="3" fill="#dc143c"/>
+  <circle cx="412" cy="140" r="3" fill="#dc143c"/>
+  <text x="386" y="66" fill="#dc143c" font-family="Arial" font-size="12">X</text>
+  <text x="386" y="142" fill="#dc143c" font-family="Arial" font-size="12">Y</text>
 
-  <!-- Show the interior angle > 180° -->
-  <path d="M 490 90 A 20 20 0 1 0 490 105" 
-        stroke="#b8860b" 
+  <!-- Show the interior angle > 180° at (440,100) -->
+  <path d="M 431.3 89.1 A 14 14 0 1 1 431.3 110.9" 
+        stroke="#8b4513" 
         stroke-width="2" 
         fill="none"/>
-  <text x="442" y="78" fill="#b8860b" font-family="Arial" font-size="11">θ &gt; 180°</text>
+  <text x="458" y="104" fill="#8b4513" font-family="Arial" font-size="11">θ &gt; 180°</text>
 
   <!-- Label for concave -->
   <text x="460" y="190" fill="#8b4513" font-family="Arial" font-size="16" font-weight="bold" text-anchor="middle">
@@ -150,7 +150,7 @@ Polygons can also be classified as regular or irregular:
   </text>
 
   <!-- Regular Hexagon -->
-  <polygon points="150,70 180,85 180,115 150,130 120,115 120,85" 
+  <polygon points="150,70 176,85 176,115 150,130 124,115 124,85" 
            fill="#98fb98" 
            stroke="#006400" 
            stroke-width="3" 
@@ -161,27 +161,27 @@ Polygons can also be classified as regular or irregular:
 
   <!-- Radii to show equal distances -->
   <line x1="150" y1="100" x2="150" y2="70" stroke="#006400" stroke-width="1" stroke-dasharray="3,3"/>
-  <line x1="150" y1="100" x2="180" y2="85" stroke="#006400" stroke-width="1" stroke-dasharray="3,3"/>
-  <line x1="150" y1="100" x2="180" y2="115" stroke="#006400" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="150" y1="100" x2="176" y2="85" stroke="#006400" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="150" y1="100" x2="176" y2="115" stroke="#006400" stroke-width="1" stroke-dasharray="3,3"/>
 
   <!-- Side length labels for regular hexagon -->
-  <!-- Top-right side: midpoint of (150,70)-(180,85) + offset -->
-  <text x="172" y="75" fill="#006400" font-family="Arial" font-size="12" text-anchor="middle">s</text>
-  <!-- Right side: midpoint of (180,85)-(180,115) + offset -->
-  <text x="188" y="104" fill="#006400" font-family="Arial" font-size="12" text-anchor="middle">s</text>
-  <!-- Bottom-right side: midpoint of (180,115)-(150,130) + offset -->
-  <text x="172" y="129" fill="#006400" font-family="Arial" font-size="12" text-anchor="middle">s</text>
-  <!-- Bottom-left side: midpoint of (150,130)-(120,115) + offset -->
-  <text x="128" y="129" fill="#006400" font-family="Arial" font-size="12" text-anchor="middle">s</text>
-  <!-- Left side: midpoint of (120,115)-(120,85) + offset -->
-  <text x="112" y="104" fill="#006400" font-family="Arial" font-size="12" text-anchor="middle">s</text>
-  <!-- Top-left side: midpoint of (120,85)-(150,70) + offset -->
-  <text x="128" y="75" fill="#006400" font-family="Arial" font-size="12" text-anchor="middle">s</text>
+  <!-- Top-right side: midpoint of (150,70)-(176,85) + offset -->
+  <text x="169" y="74" fill="#006400" font-family="Arial" font-size="12" text-anchor="middle">s</text>
+  <!-- Right side: midpoint of (176,85)-(176,115) + offset -->
+  <text x="184" y="104" fill="#006400" font-family="Arial" font-size="12" text-anchor="middle">s</text>
+  <!-- Bottom-right side: midpoint of (176,115)-(150,130) + offset -->
+  <text x="169" y="133" fill="#006400" font-family="Arial" font-size="12" text-anchor="middle">s</text>
+  <!-- Bottom-left side: midpoint of (150,130)-(124,115) + offset -->
+  <text x="131" y="133" fill="#006400" font-family="Arial" font-size="12" text-anchor="middle">s</text>
+  <!-- Left side: midpoint of (124,115)-(124,85) + offset -->
+  <text x="116" y="104" fill="#006400" font-family="Arial" font-size="12" text-anchor="middle">s</text>
+  <!-- Top-left side: midpoint of (124,85)-(150,70) + offset -->
+  <text x="131" y="74" fill="#006400" font-family="Arial" font-size="12" text-anchor="middle">s</text>
 
   <!-- Angle markers for regular hexagon -->
   <text x="143" y="83" fill="#8b4513" font-family="Arial" font-size="10">120°</text>
   <text x="143" y="123" fill="#8b4513" font-family="Arial" font-size="10">120°</text>
-  <text x="120" y="93" fill="#8b4513" font-family="Arial" font-size="10">120°</text>
+  <text x="126" y="95" fill="#8b4513" font-family="Arial" font-size="10">120°</text>
 
   <!-- Label for regular -->
   <text x="150" y="170" fill="#006400" font-family="Arial" font-size="16" font-weight="bold" text-anchor="middle">
@@ -248,10 +248,10 @@ Polygons can also be classified as regular or irregular:
 
   <!-- Legend -->
   <rect x="50" y="250" width="15" height="15" fill="#98fb98" opacity="0.8"/>
-  <text x="70" y="262" fill="#666666" font-family="Arial" font-size="12">Regular (equal sides & angles)</text>
+  <text x="70" y="262" fill="#666666" font-family="Arial" font-size="12">Regular (equal sides &amp; angles)</text>
   
   <rect x="250" y="250" width="15" height="15" fill="#ffd700" opacity="0.8"/>
-  <text x="270" y="262" fill="#666666" font-family="Arial" font-size="12">Irregular (unequal sides & angles)</text>
+  <text x="270" y="262" fill="#666666" font-family="Arial" font-size="12">Irregular (unequal sides &amp; angles)</text>
 </svg>
 ```
 
@@ -414,47 +414,47 @@ The simplest method is to choose one vertex and connect it to all non-adjacent v
 ```@raw html
 <svg viewBox="0 0 500 380" xmlns="http://www.w3.org/2000/svg">
   <!-- Title -->
-  <text x="250" y="25" fill="#4682b4" font-family="Arial" font-size="18" font-weight="bold" text-anchor="middle">
+  <text x="250" y="20" fill="#4682b4" font-family="Arial" font-size="18" font-weight="bold" text-anchor="middle">
     Hexagon Fan Triangulation
   </text>
 
   <!-- Hexagon outline -->
-  <polygon points="250,50 310,80 310,140 250,170 190,140 190,80" 
+  <polygon points="250,50 340,80 340,140 250,170 160,140 160,80" 
            fill="#e6f3ff" 
            stroke="#2f4f4f" 
            stroke-width="4" 
            opacity="0.3"/>
 
   <!-- Triangle 1: ABC -->
-  <polygon points="250,50 310,80 310,140" 
+  <polygon points="250,50 340,80 340,140" 
            fill="#ffb6c1" 
            stroke="#8b008b" 
            stroke-width="2" 
            opacity="0.7"/>
 
   <!-- Triangle 2: ACD -->
-  <polygon points="250,50 310,140 250,170" 
+  <polygon points="250,50 340,140 250,170" 
            fill="#98fb98" 
            stroke="#006400" 
            stroke-width="2" 
            opacity="0.7"/>
 
   <!-- Triangle 3: ADE -->
-  <polygon points="250,50 250,170 190,140" 
+  <polygon points="250,50 250,170 160,140" 
            fill="#ffd700" 
            stroke="#b8860b" 
            stroke-width="2" 
            opacity="0.7"/>
 
   <!-- Triangle 4: AEF -->
-  <polygon points="250,50 190,140 190,80" 
+  <polygon points="250,50 160,140 160,80" 
            fill="#dda0dd" 
            stroke="#9370db" 
            stroke-width="2" 
            opacity="0.7"/>
 
   <!-- Diagonals from A -->
-  <line x1="250" y1="50" x2="310" y2="140" 
+  <line x1="250" y1="50" x2="340" y2="140" 
         stroke="#dc143c" 
         stroke-width="3" 
         stroke-dasharray="8,4"/>
@@ -462,37 +462,32 @@ The simplest method is to choose one vertex and connect it to all non-adjacent v
         stroke="#dc143c" 
         stroke-width="3" 
         stroke-dasharray="8,4"/>
-  <line x1="250" y1="50" x2="190" y2="140" 
+  <line x1="250" y1="50" x2="160" y2="140" 
         stroke="#dc143c" 
         stroke-width="3" 
         stroke-dasharray="8,4"/>
 
   <!-- Vertices -->
   <circle cx="250" cy="50" r="5" fill="#2f4f4f"/>
-  <circle cx="310" cy="80" r="5" fill="#2f4f4f"/>
-  <circle cx="310" cy="140" r="5" fill="#2f4f4f"/>
+  <circle cx="340" cy="80" r="5" fill="#2f4f4f"/>
+  <circle cx="340" cy="140" r="5" fill="#2f4f4f"/>
   <circle cx="250" cy="170" r="5" fill="#2f4f4f"/>
-  <circle cx="190" cy="140" r="5" fill="#2f4f4f"/>
-  <circle cx="190" cy="80" r="5" fill="#2f4f4f"/>
+  <circle cx="160" cy="140" r="5" fill="#2f4f4f"/>
+  <circle cx="160" cy="80" r="5" fill="#2f4f4f"/>
 
   <!-- Vertex labels -->
-  <text x="250" y="40" fill="#2f4f4f" font-family="Arial" font-size="16" font-weight="bold" text-anchor="middle">A</text>
-  <text x="320" y="85" fill="#2f4f4f" font-family="Arial" font-size="16" font-weight="bold">B</text>
-  <text x="320" y="150" fill="#2f4f4f" font-family="Arial" font-size="16" font-weight="bold">C</text>
+  <text x="250" y="42" fill="#2f4f4f" font-family="Arial" font-size="16" font-weight="bold" text-anchor="middle">A</text>
+  <text x="350" y="85" fill="#2f4f4f" font-family="Arial" font-size="16" font-weight="bold">B</text>
+  <text x="350" y="150" fill="#2f4f4f" font-family="Arial" font-size="16" font-weight="bold">C</text>
   <text x="250" y="190" fill="#2f4f4f" font-family="Arial" font-size="16" font-weight="bold" text-anchor="middle">D</text>
-  <text x="175" y="150" fill="#2f4f4f" font-family="Arial" font-size="16" font-weight="bold">E</text>
-  <text x="175" y="85" fill="#2f4f4f" font-family="Arial" font-size="16" font-weight="bold">F</text>
+  <text x="140" y="150" fill="#2f4f4f" font-family="Arial" font-size="16" font-weight="bold">E</text>
+  <text x="140" y="85" fill="#2f4f4f" font-family="Arial" font-size="16" font-weight="bold">F</text>
 
   <!-- Triangle labels -->
-  <text x="273" y="85" fill="#8b008b" font-family="Arial" font-size="12" font-weight="bold">△ABC</text>
-  <text x="255" y="130" fill="#006400" font-family="Arial" font-size="12" font-weight="bold">△ACD</text>
-  <text x="200" y="130" fill="#b8860b" font-family="Arial" font-size="12" font-weight="bold">△ADE</text>
-  <text x="192" y="85" fill="#9370db" font-family="Arial" font-size="12" font-weight="bold">△AEF</text>
-
-  <!-- Diagonal labels -->
-  <text x="288" y="105" fill="#dc143c" font-family="Arial" font-size="11" font-weight="bold">AC</text>
-  <text x="255" y="115" fill="#dc143c" font-family="Arial" font-size="11" font-weight="bold">AD</text>
-  <text x="218" y="105" fill="#dc143c" font-family="Arial" font-size="11" font-weight="bold">AE</text>
+  <text x="317" y="93" fill="#8b008b" font-family="Arial" font-size="12" font-weight="bold" text-anchor="middle">△ABC</text>
+  <text x="281" y="135" fill="#006400" font-family="Arial" font-size="12" font-weight="bold" text-anchor="middle">△ACD</text>
+  <text x="219" y="135" fill="#6b4f00" font-family="Arial" font-size="12" font-weight="bold" text-anchor="middle">△ADE</text>
+  <text x="183" y="93" fill="#5b3a9b" font-family="Arial" font-size="12" font-weight="bold" text-anchor="middle">△AEF</text>
 
   <!-- Step-by-step explanation -->
   <text x="50" y="220" fill="#666666" font-family="Arial" font-size="14" font-weight="bold">
@@ -502,7 +497,7 @@ The simplest method is to choose one vertex and connect it to all non-adjacent v
     1. Choose vertex A as the fan center
   </text>
   <text x="50" y="255" fill="#666666" font-family="Arial" font-size="12">
-    2. Draw diagonals AC, AD, and AE from vertex A
+    2. Draw the diagonals AC, AD, AE
   </text>
   <text x="50" y="270" fill="#666666" font-family="Arial" font-size="12">
     3. Result: N-2 = 6-2 = 4 triangles
@@ -777,49 +772,36 @@ A quadrilateral can be inscribed in a circle ([cyclic quadrilateral](https://mat
           stroke="#2f4f4f"
           stroke-width="3" 
           opacity="0.3"/>
-  <!-- Quadrilateral ABCD -->
-  <polygon points="227,80 377,80 235,230 360,228" 
+  <!-- Quadrilateral ABCD: vertices in order around the circle, so A and C are opposite, as are B and D -->
+  <polygon points="229.3,79.3 376.6,85.7 357.4,231.9 238.4,228.8" 
            fill="#e6f3ff" 
            stroke="#2f4f4f" 
            stroke-width="3" 
-           opacity="0.5"/>
-  <!-- Sides -->
-  <line x1="227" y1="80" x2="377" y2="80" 
-        stroke="#2f4f4f" 
-        stroke-width="2"/>
-  <line x1="377" y1="80" x2="360" y2="230" 
-        stroke="#2f4f4f" 
-        stroke-width="2"/>
-  <line x1="360" y1="230" x2="235" y2="230" 
-        stroke="#2f4f4f" 
-        stroke-width="2"/>
-  <line x1="235" y1="230" x2="227" y2="80" 
-        stroke="#2f4f4f" 
-        stroke-width="2"/>
+           opacity="0.8"/>
   <!-- Diagonals -->
-  <line x1="227" y1="80" x2="360" y2="230" 
+  <line x1="229.3" y1="79.3" x2="357.4" y2="231.9" 
         stroke="#dc143c" 
         stroke-width="2" 
         stroke-dasharray="8,4"/>
-  <line x1="377" y1="80" x2="235" y2="230" 
+  <line x1="376.6" y1="85.7" x2="238.4" y2="228.8" 
         stroke="#32cd32" 
         stroke-width="2" 
         stroke-dasharray="8,4"/>
   <!-- Vertices -->
-  <circle cx="227" cy="80" r="5" fill="#2f4f4f"/>
-  <circle cx="377" cy="80" r="5" fill="#2f4f4f"/>
-  <circle cx="235" cy="230" r="5" fill="#2f4f4f"/>
-  <circle cx="360" cy="230" r="5" fill="#2f4f4f"/>
+  <circle cx="229.3" cy="79.3" r="5" fill="#2f4f4f"/>
+  <circle cx="376.6" cy="85.7" r="5" fill="#2f4f4f"/>
+  <circle cx="357.4" cy="231.9" r="5" fill="#2f4f4f"/>
+  <circle cx="238.4" cy="228.8" r="5" fill="#2f4f4f"/>
   <!-- Vertex labels -->
-  <text x="215" y="72" fill="#2f4f4f" font-family="Arial" font-size="16" font-weight="bold">A</text>
-  <text x="377" y="72" fill="#2f4f4f" font-family="Arial" font-size="16" font-weight="bold">B</text>
-  <text x="227" y="248" fill="#2f4f4f" font-family="Arial" font-size="16" font-weight="bold">C</text>
-  <text x="360" y="248" fill="#2f4f4f" font-family="Arial" font-size="16" font-weight="bold">D</text>
+  <text x="211.3" y="71.3" fill="#2f4f4f" font-family="Arial" font-size="16" font-weight="bold">A</text>
+  <text x="384.6" y="79.7" fill="#2f4f4f" font-family="Arial" font-size="16" font-weight="bold">B</text>
+  <text x="365.4" y="247.9" fill="#2f4f4f" font-family="Arial" font-size="16" font-weight="bold">C</text>
+  <text x="220.4" y="244.8" fill="#2f4f4f" font-family="Arial" font-size="16" font-weight="bold">D</text>
   <!-- Angle labels -->
-  <text x="230" y="95" fill="#4682b4" font-family="Arial" font-size="14" font-weight="bold">∠A</text>
-  <text x="355" y="95" fill="#4682b4" font-family="Arial" font-size="14" font-weight="bold">∠B</text>
-  <text x="235" y="222" fill="#4682b4" font-family="Arial" font-size="14" font-weight="bold">∠C</text>
-  <text x="340" y="222" fill="#4682b4" font-family="Arial" font-size="14" font-weight="bold">∠D</text>
+  <text x="255.3" y="97.3" fill="#4682b4" font-family="Arial" font-size="14" font-weight="bold" text-anchor="middle">∠A</text>
+  <text x="340.6" y="99.7" fill="#4682b4" font-family="Arial" font-size="14" font-weight="bold" text-anchor="middle">∠B</text>
+  <text x="321.4" y="225.9" fill="#4682b4" font-family="Arial" font-size="14" font-weight="bold" text-anchor="middle">∠C</text>
+  <text x="264.4" y="220.8" fill="#4682b4" font-family="Arial" font-size="14" font-weight="bold" text-anchor="middle">∠D</text>
   <!-- Angle sum property -->
   <text x="300" y="280" fill="#666666" font-family="Arial" font-size="14" font-weight="bold" text-anchor="middle">
     Property: ∠A + ∠C = 180° and ∠B + ∠D = 180°

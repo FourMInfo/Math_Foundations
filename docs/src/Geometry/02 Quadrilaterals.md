@@ -82,7 +82,7 @@ The area formulas for quadrilaterals vary significantly based on their specific 
 
   <!-- Kite shape -->
 
-<polygon points="200,60 80,130 200,200 320,130" 
+<polygon points="200,60 80,100 200,200 320,100" 
 fill="#87ceeb" 
 stroke="#2f4f4f" 
 stroke-width="3" 
@@ -97,7 +97,7 @@ stroke-dasharray="5,5"/>
 
   <!-- Diagonal 2 (horizontal) - full width of rectangle -->
 
-<line x1="80" y1="130" x2="320" y2="130" 
+<line x1="80" y1="100" x2="320" y2="100" 
 stroke="#228b22" 
 stroke-width="3" 
 stroke-dasharray="5,5"/>
@@ -106,7 +106,7 @@ stroke-dasharray="5,5"/>
 
   <!-- Top left triangle -->
 
-<polygon points="80,60 200,60 80,130" 
+<polygon points="80,60 200,60 80,100" 
 fill="#dda0dd" 
 stroke="#8b7d6b" 
 stroke-width="2" 
@@ -114,7 +114,7 @@ opacity="0.5"/>
 
   <!-- Top right triangle -->
 
-<polygon points="200,60 320,60 320,130" 
+<polygon points="200,60 320,60 320,100" 
 fill="#dda0dd" 
 stroke="#8b7d6b" 
 stroke-width="2" 
@@ -122,7 +122,7 @@ opacity="0.5"/>
 
   <!-- Bottom left triangle -->
 
-<polygon points="80,130 80,200 200,200" 
+<polygon points="80,100 80,200 200,200" 
 fill="#dda0dd" 
 stroke="#8b7d6b" 
 stroke-width="2" 
@@ -130,7 +130,7 @@ opacity="0.5"/>
 
   <!-- Bottom right triangle -->
 
-<polygon points="320,130 320,200 200,200" 
+<polygon points="320,100 320,200 200,200" 
 fill="#dda0dd" 
 stroke="#8b7d6b" 
 stroke-width="2" 
@@ -138,13 +138,8 @@ opacity="0.5"/>
 
   <!-- Labels for diagonals -->
 
-<text x="210" y="125" fill="#dc143c" font-family="Arial" font-size="14" font-weight="bold">d₁</text>
-<text x="200" y="100" fill="#32cd32" font-family="Arial" font-size="14" font-weight="bold">d₂</text>
-
-  <!-- Dimension labels -->
-
-<text x="325" y="135" fill="#32cd32" font-family="Arial" font-size="12">d₂</text>
-<text x="205" y="55" fill="#dc143c" font-family="Arial" font-size="12">d₁</text>
+<text x="208" y="155" fill="#b22222" font-family="Arial" font-size="14" font-weight="bold">d₁</text>
+<text x="135" y="94" fill="#228b22" font-family="Arial" font-size="14" font-weight="bold">d₂</text>
 
   <!-- Area formulas and explanations -->
 
@@ -174,12 +169,12 @@ opacity="0.5"/>
   <rect x="350" y="70" width="15" height="15" fill="#dda0dd" opacity="0.5"/>
   <text x="370" y="82" fill="#666666" font-family="Arial" font-size="12">Corner Triangles</text>
 
-  <rect x="350" y="90" width="15" height="15" fill="#f5f5dc" opacity="0.4"/>
+  <rect x="350" y="90" width="15" height="15" fill="none" stroke="#555555" stroke-width="2"/>
   <text x="370" y="102" fill="#666666" font-family="Arial" font-size="12">Rectangle</text>
 
   <!-- Right angle indicator at intersection -->
 
-<rect x="195" y="125" width="10" height="10" 
+<rect x="200" y="100" width="10" height="10" 
 fill="none" 
 stroke="black" 
 stroke-width="1"/>
@@ -263,16 +258,8 @@ stroke-dasharray="5,5"/>
 
   <!-- Parallelogram dimension labels -->
 
-<text x="230" y="110" fill="#b8860b" font-family="Arial" font-size="14" font-weight="bold">a + b</text>
-<text x="210" y="235" fill="#b8860b" font-family="Arial" font-size="14" font-weight="bold">a + b</text>
-
-  <!-- Side dimension labels -->
-
-<text x="150" y="105" fill="#32cd32" font-family="Arial" font-size="12">a</text>
-<text x="160" y="230" fill="#4169e1" font-family="Arial" font-size="12">b</text>
-<text x="60" y="165" fill="#dc143c" font-family="Arial" font-size="12">h</text>
-<text x="280" y="105" fill="#4169e1" font-family="Arial" font-size="12">b</text>
-<text x="290" y="230" fill="#32cd32" font-family="Arial" font-size="12">a</text>
+<text x="230" y="97" fill="#b8860b" font-family="Arial" font-size="14" font-weight="bold" text-anchor="middle">a + b</text>
+<text x="210" y="235" fill="#b8860b" font-family="Arial" font-size="14" font-weight="bold" text-anchor="middle">a + b</text>
 
   <!-- Area formulas and explanations -->
 
@@ -308,10 +295,10 @@ stroke-dasharray="5,5"/>
   <!-- Explanatory text -->
 
   <text x="50" y="50" fill="#666666" font-family="Arial" font-size="12">
-    Extend top by b and bottom by a to create equal parallel sides
+    Extend the top by b and the bottom by a:
   </text>
   <text x="50" y="65" fill="#666666" font-family="Arial" font-size="12">
-    Right side is flipped copy of original trapezoid
+    the right side is a flipped copy of the trapezoid
   </text>
 
   <!-- Separation line between the two trapezoids -->
@@ -342,7 +329,7 @@ marker-end="url(#arrowhead)"/>
 
   <!-- Right angle indicator at height -->
 
-<rect x="145" y="195" width="10" height="10" 
+<rect x="150" y="190" width="10" height="10" 
 fill="none" 
 stroke="#333333" 
 stroke-width="1"/>
